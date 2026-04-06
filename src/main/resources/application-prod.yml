@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://wms-postgres:5432/wms_essential_db
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  level:
+    com.wms.essential: INFO
+    org.springframework.security: WARN

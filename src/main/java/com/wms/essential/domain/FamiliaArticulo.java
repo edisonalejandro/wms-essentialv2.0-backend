@@ -1,0 +1,23 @@
+package com.wms.essential.domain;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "familia_articulo")
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
+public class FamiliaArticulo {
+
+    @Id
+    @Column(name = "cod_familia", length = 20)
+    private String codFamilia;
+
+    @Column(name = "nom_familia", nullable = false, length = 100)
+    private String nomFamilia;
+
+    @Column(name = "descripcion", length = 200)
+    private String descripcion;
+
+    @Column(name = "cod_estado", nullable = false, length = 1)
+    private String codEstado = "A";
+}
